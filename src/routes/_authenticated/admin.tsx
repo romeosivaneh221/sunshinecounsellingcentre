@@ -216,9 +216,9 @@ function AdminPage() {
   );
 }
 
-function BookingCard({ b, onAccept, onDecline }: { b: Booking; onAccept?: () => void; onDecline?: () => void }) {
+function BookingCard({ b, onAccept, onDecline, onDelete }: { b: Booking; onAccept?: () => void; onDecline?: () => void; onDelete?: () => void }) {
   return (
-    <div className="glass-card rounded-3xl p-6 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] animate-float-up">
+    <div className="glass-card rounded-3xl p-6 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] animate-float-up relative">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h3 className="font-display text-2xl">{b.full_name}</h3>
@@ -239,6 +239,39 @@ function BookingCard({ b, onAccept, onDecline }: { b: Booking; onAccept?: () => 
           <Button onClick={onDecline} variant="outline" className="rounded-full"><X className="h-4 w-4 mr-2" /> Decline</Button>
         </div>
       )}
+      {onDelete && (
+        <div className="flex justify-end mt-5">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline" className="rounded-full border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <Trash2 className="h-4 w-4 mr-2" /> Delete booking
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="glass-card border-border/60">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="font-display text-2xl">Delete this booking?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will permanently remove <span className="font-medium text-foreground">{b.full_name}</span>'s
+                  {" "}booking for {format(new Date(b.preferred_date), "d MMM yyyy")} at {b.preferred_time}.
+                  This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="rounded-full">Keep it</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={onDelete}
+                  className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Yes, delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      )}
+    </div>
+  );
+}
     </div>
   );
 }
