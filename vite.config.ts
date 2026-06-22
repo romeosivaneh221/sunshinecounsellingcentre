@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Force nitro on for self-deploys (Vercel, Netlify, Cloudflare, etc.).
+  // Nitro auto-detects the host via NITRO_PRESET or platform env vars
+  // (e.g. VERCEL=1 → vercel preset), producing a working SSR build instead
+  // of a Vite-only static build that 404s on every route.
+  nitro: true,
 });
