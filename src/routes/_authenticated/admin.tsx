@@ -272,9 +272,6 @@ function BookingCard({ b, onAccept, onDecline, onDelete }: { b: Booking; onAccep
     </div>
   );
 }
-    </div>
-  );
-}
 
 function Info({ label, v, className = "" }: { label: string; v: string; className?: string }) {
   return (
