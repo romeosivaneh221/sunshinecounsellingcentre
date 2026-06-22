@@ -185,7 +185,7 @@ function AdminPage() {
           <TabsContent value="reviewed" className="mt-6 space-y-4">
             {!loading && reviewed.length === 0 && <EmptyState text="No reviewed bookings yet." />}
             {reviewed.map((b) => (
-              <BookingCard key={b.id} b={b} />
+              <BookingCard key={b.id} b={b} onDelete={() => deleteBooking(b.id)} />
             ))}
           </TabsContent>
 
