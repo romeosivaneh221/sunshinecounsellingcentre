@@ -69,6 +69,13 @@ function AdminPage() {
     load();
   };
 
+  const deleteBooking = async (id: string) => {
+    const { error } = await supabase.from("bookings").delete().eq("id", id);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Booking deleted");
+    load();
+  };
+
   const removeType = async (id: string) => {
     const { error } = await supabase.from("session_types").delete().eq("id", id);
     if (error) { toast.error(error.message); return; }
