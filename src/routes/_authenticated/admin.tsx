@@ -7,6 +7,10 @@ import { Label } from "@/components/ui/label";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Check, X, Plus, KeyRound, LogOut, Trash2, Loader2 } from "lucide-react";
@@ -62,6 +66,13 @@ function AdminPage() {
     if (error) { toast.error(error.message); return; }
     setNewType("");
     toast.success("Session type added");
+    load();
+  };
+
+  const deleteBooking = async (id: string) => {
+    const { error } = await supabase.from("bookings").delete().eq("id", id);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Booking deleted");
     load();
   };
 
@@ -174,7 +185,7 @@ function AdminPage() {
           <TabsContent value="reviewed" className="mt-6 space-y-4">
             {!loading && reviewed.length === 0 && <EmptyState text="No reviewed bookings yet." />}
             {reviewed.map((b) => (
-              <BookingCard key={b.id} b={b} />
+              <BookingCard key={b.id} b={b} onDelete={() => deleteBooking(b.id)} />
             ))}
           </TabsContent>
 
@@ -205,9 +216,9 @@ function AdminPage() {
   );
 }
 
-function BookingCard({ b, onAccept, onDecline }: { b: Booking; onAccept?: () => void; onDecline?: () => void }) {
+function BookingCard({ b, onAccept, onDecline, onDelete }: { b: Booking; onAccept?: () => void; onDecline?: () => void; onDelete?: () => void }) {
   return (
-    <div className="glass-card rounded-3xl p-6 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] animate-float-up">
+    <div className="glass-card rounded-3xl p-6 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] animate-float-up relative">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h3 className="font-display text-2xl">{b.full_name}</h3>
@@ -226,6 +237,36 @@ function BookingCard({ b, onAccept, onDecline }: { b: Booking; onAccept?: () => 
         <div className="flex gap-2 mt-5">
           <Button onClick={onAccept} className="btn-hero rounded-full"><Check className="h-4 w-4 mr-2" /> Accept</Button>
           <Button onClick={onDecline} variant="outline" className="rounded-full"><X className="h-4 w-4 mr-2" /> Decline</Button>
+        </div>
+      )}
+      {onDelete && (
+        <div className="flex justify-end mt-5">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline" className="rounded-full border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <Trash2 className="h-4 w-4 mr-2" /> Delete booking
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="glass-card border-border/60">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="font-display text-2xl">Delete this booking?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will permanently remove <span className="font-medium text-foreground">{b.full_name}</span>'s
+                  {" "}booking for {format(new Date(b.preferred_date), "d MMM yyyy")} at {b.preferred_time}.
+                  This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="rounded-full">Keep it</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={onDelete}
+                  className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Yes, delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       )}
     </div>
