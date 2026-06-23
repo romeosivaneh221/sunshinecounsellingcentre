@@ -103,7 +103,10 @@ function Index() {
       </section>
 
       <footer className="relative z-10 border-t border-border/40 py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Sunshine Counselling Center
+        <p>© {new Date().getFullYear()} Sunshine Counselling Center</p>
+        <Link to="/privacy" className="story-link text-foreground/70 hover:text-foreground mt-2 inline-block">
+          Privacy Policy
+        </Link>
       </footer>
 
       {open && <BookingFlow onClose={() => setOpen(false)} />}
