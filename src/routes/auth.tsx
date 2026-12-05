@@ -9,7 +9,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Sun, Loader2 } from "lucide-react";
 import sunLogo from "@/assets/sun-logo.png";
-import bg from "@/assets/sunshine-4.jpg";
+import bg from "@/assets/sunshine-4.png";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Counselor sign in — Sunshine Counselling Center" }] }),

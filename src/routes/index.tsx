@@ -4,7 +4,7 @@ import { Sun, Heart, Users, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingFlow } from "@/components/BookingFlow";
 import sunLogo from "@/assets/sun-logo.png";
-import heroBg from "@/assets/sunshine-1.jpg";
+import heroBg from "@/assets/sunshine-1.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
